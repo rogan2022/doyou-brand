@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두유노(DUYOUNO) — 콩 기반 F&B 브랜드 전략서</title>
+<style>
+  :root{
+    --paper:#f2f0df;
+    --paper-2:#eae7cd;
+    --ink:#221f19;
+    --sub:#5b5947;
+    --line:#d8d5b9;
+    --card:#fbfaef;
+    --green:#45602f;
+    --green-deep:#2c3e1e;
+    --green-soft:#e4e9d4;
+    --gold:#b3872c;
+    --gold-soft:#f3e6c4;
+    --red:#a23e2a;
+    --red-soft:#f2ded6;
+    --shadow:0 14px 34px rgba(34,31,25,.09);
+    --radius:10px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#171a12; --paper-2:#1e2216; --ink:#ede9d9; --sub:#b3b193;
+      --line:#343822; --card:#1f2317; --green:#93b76c; --green-deep:#6f9750;
+      --green-soft:#28321c; --gold:#dcac4d; --gold-soft:#332b17;
+      --red:#dd7f66; --red-soft:#332019; --shadow:0 14px 34px rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#171a12; --paper-2:#1e2216; --ink:#ede9d9; --sub:#b3b193;
+    --line:#343822; --card:#1f2317; --green:#93b76c; --green-deep:#6f9750;
+    --green-soft:#28321c; --gold:#dcac4d; --gold-soft:#332b17;
+    --red:#dd7f66; --red-soft:#332019; --shadow:0 14px 34px rgba(0,0,0,.45);
+  }
+  :root[data-theme="light"]{
+    --paper:#f2f0df; --paper-2:#eae7cd; --ink:#221f19; --sub:#5b5947;
+    --line:#d8d5b9; --card:#fbfaef; --green:#45602f; --green-deep:#2c3e1e;
+    --green-soft:#e4e9d4; --gold:#b3872c; --gold-soft:#f3e6c4;
+    --red:#a23e2a; --red-soft:#f2ded6; --shadow:0 14px 34px rgba(34,31,25,.09);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    line-height:1.7;
+  }
+  .lab{
+    font-family:"SFMono-Regular","Consolas","Liberation Mono",monospace;
+    letter-spacing:.03em;
+  }
+  .doc{max-width:840px; margin:0 auto; padding:56px 24px 100px;}
+
+  /* cover */
+  .cover-eyebrow{
+    font-size:12.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--sub);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .beans{display:inline-flex; gap:4px;}
+  .beans i{width:9px; height:13px; border-radius:60% 60% 55% 55%/65% 65% 45% 45%; background:var(--green); display:inline-block; transform:rotate(-18deg);}
+  .beans i:nth-child(2){background:var(--gold); transform:rotate(6deg);}
+  .beans i:nth-child(3){background:var(--red); transform:rotate(-6deg);}
+
+  .wordmark{font-size:56px; font-weight:900; letter-spacing:-.02em; margin:0; text-wrap:balance;}
+  .wordmark small{display:block; font-size:16px; font-weight:600; color:var(--sub); letter-spacing:.01em; margin-top:10px;}
+  .positioning{font-size:20px; font-weight:600; color:var(--green-deep); margin:18px 0 0; max-width:34ch; text-wrap:balance;}
+
+  .cover-meta{
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--radius);
+    margin-top:32px; overflow:hidden;
+  }
+  .cover-meta div{background:var(--card); padding:14px 16px;}
+  .cover-meta span{display:block; font-size:11px; color:var(--sub); text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px;}
+  .cover-meta b{font-size:14px;}
+
+  /* dividers */
+  .divider{display:flex; align-items:center; gap:14px; margin:64px 0 28px;}
+  .divider .beans{gap:5px;}
+  .divider .beans i{width:10px; height:15px;}
+  .divider .rule{flex:1; height:1px; background:var(--line);}
+
+  .eyebrow{font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--green); font-weight:800;}
+  h2{font-size:25px; margin:6px 0 8px; letter-spacing:-.01em; text-wrap:balance;}
+  h3{font-size:17px; margin:26px 0 8px; color:var(--green-deep);}
+  p{margin:9px 0; max-width:64ch;}
+  .lead{font-size:16px; color:var(--sub); max-width:60ch;}
+
+  /* 욕구 3층 */
+  .depth{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-top:18px;}
+  .depth-row{padding:20px 24px 20px 24px; border-bottom:1px solid var(--line);}
+  .depth-row:last-child{border-bottom:0;}
+  .depth-row .tag{font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:800;}
+  .depth-row p{margin:8px 0 0; max-width:58ch;}
+  .depth-row.d1{background:var(--card); padding-left:24px;}
+  .depth-row.d1 .tag{color:var(--sub);}
+  .depth-row.d2{background:var(--green-soft); padding-left:44px;}
+  .depth-row.d2 .tag{color:var(--green-deep);}
+  .depth-row.d3{background:var(--green-deep); color:#f4f1de; padding-left:64px;}
+  .depth-row.d3 .tag{color:var(--gold-soft);}
+  .depth-row.d3 p{color:#e9e6cf;}
+  .depth-row .quote{font-size:18px; font-weight:700; margin-top:6px;}
+
+  /* cards */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin:14px 0;}
+  .card.accent{border-left:4px solid var(--green);}
+  .card.gold{border-left:4px solid var(--gold);}
+  .card.red{border-left:4px solid var(--red);}
+  .card .tag{font-size:11px; letter-spacing:.1em; text-transform:uppercase; font-weight:800; color:var(--green); display:block; margin-bottom:6px;}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px;}
+
+  /* 최종 한 줄 */
+  .formula{
+    background:var(--green-deep); color:#f4f1de; border-radius:var(--radius);
+    padding:26px 28px; margin:18px 0; font-size:19px; font-weight:700; line-height:1.55;
+  }
+  .formula .lab{display:block; font-size:11px; color:var(--gold-soft); margin-bottom:10px; text-transform:uppercase; letter-spacing:.12em; font-weight:700;}
+
+  /* worksheet 재현 */
+  .sheet{border:1.5px solid var(--gold); border-radius:var(--radius); background:var(--gold-soft); padding:22px 24px; margin-top:16px;}
+  .sheet h4{margin:0 0 14px; font-size:15px; color:var(--green-deep);}
+  .field{margin-top:14px;}
+  .field label{display:block; font-size:12.5px; font-weight:800; color:var(--sub); margin-bottom:6px;}
+  .filled{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; font-size:14.5px;}
+
+  /* table */
+  .tablewrap{overflow-x:auto; margin-top:14px;}
+  table{width:100%; border-collapse:collapse; font-size:14px; min-width:560px;}
+  th,td{border:1px solid var(--line); padding:11px 13px; text-align:left; vertical-align:top;}
+  th{background:var(--paper-2); font-size:12.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--sub);}
+  td b{color:var(--green-deep);}
+
+  /* identity spec */
+  .spec{display:grid; grid-template-columns:140px 1fr; gap:2px 18px; margin-top:16px; font-size:14.5px;}
+  .spec dt{font-weight:800; color:var(--sub); font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; padding-top:10px; border-top:1px solid var(--line);}
+  .spec dd{margin:0; padding-top:10px; border-top:1px solid var(--line);}
+
+  /* checklist */
+  .check{display:flex; gap:12px; padding:13px 0; border-bottom:1px dashed var(--line); align-items:flex-start;}
+  .check:last-child{border-bottom:0;}
+  .check .dot{flex:0 0 auto; width:9px; height:13px; border-radius:60% 60% 55% 55%/65% 65% 45% 45%; background:var(--green); margin-top:6px;}
+  .check b{color:var(--green-deep);}
+
+  .pill{display:inline-block; font-size:12px; padding:3px 10px; border-radius:20px; background:var(--paper-2); border:1px solid var(--line); margin:2px 4px 2px 0; color:var(--sub);}
+
+  footer{margin-top:70px; padding-top:22px; border-top:1px solid var(--line); color:var(--sub); font-size:13px;}
+
+  @media (max-width:640px){
+    .wordmark{font-size:40px;}
+    .cover-meta{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .grid2,.grid3{grid-template-columns:1fr;}
+    .depth-row.d2{padding-left:28px;}
+    .depth-row.d3{padding-left:32px;}
+    .spec{grid-template-columns:1fr;}
+    .spec dt{border-top:0; padding-top:16px;}
+    .spec dd{padding-top:2px; border-top:0; padding-bottom:6px; border-bottom:1px solid var(--line);}
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="cover-eyebrow">
+    <span class="beans"><i></i><i></i><i></i></span>
+    F&B 브랜드 전략서 · 소문설계 워크시트 기반
+  </div>
+  <h1 class="wordmark">두유노<small>DUYOUNO — 콩(soy)으로 만든 헬시플렉스 브랜드</small></h1>
+  <p class="positioning">참지 않아도 되는 다이어트를, 오늘도 두유 한 잔으로 자랑하게 만든다.</p>
+
+  <div class="cover-meta">
+    <div><span>타깃</span><b>20대 여성 · 헬시플레저족</b></div>
+    <div><span>소재</span><b>대두·서리태·병아리콩</b></div>
+    <div><span>사업 모델</span><b>가맹 300개+ F&B 프랜차이즈</b></div>
+    <div><span>분석 도구</span><b>소문설계 1·4주차 워크시트</b></div>
+  </div>
+
+  <div class="divider"><span class="beans"><i></i><i></i></span><div class="rule"></div></div>
+
+  <div class="eyebrow">01 — 시장 규정</div>
+  <h2>누구에게 낼 것인가</h2>
+  <p class="lead">1주차 워크시트의 원칙대로, "20대 여성"이라는 넓은 말로 멈추지 않고 통계적·사회적·상황적 세 겹으로 좁혔습니다.</p>
+
+  <div class="grid3">
+    <div class="card"><span class="tag">통계적</span><p>서울·수도권 거주 만 20~29세 여성. 대학생 및 사회초년생 오피스 워커 비중이 높음.</p></div>
+    <div class="card"><span class="tag">사회적</span><p>"오운완(오늘 운동 완료)"류 인증 문화에 익숙하고, 자기관리를 취향이자 정체성으로 여기는 갓생·헬시플레저 세대.</p></div>
+    <div class="card"><span class="tag">상황적</span><p>점심 이후~퇴근 전, 참지 못하고 당기는 간식 타이밍. 친구와의 카페 약속을 대체할 "죄책감 없는 한 잔"이 필요한 순간.</p></div>
+  </div>
+
+  <div class="card accent">
+    <span class="tag">한 문장으로 규정한 시장</span>
+    <p style="font-size:16px; font-weight:600;">다이어트와 자기관리를 병행하지만, 맛없는 건강식은 거부하며, 관리하는 모습 자체를 SNS로 기록·공유하고 싶어 하는 20대 여성.</p>
+  </div>
+
+  <div class="divider"><span class="beans"><i></i><i></i></span><div class="rule"></div></div>
+
+  <div class="eyebrow">02 — 욕구 3층 분석</div>
+  <h2>표면에서 잠재까지 파고들기</h2>
+  <p class="lead">아래로 내려갈수록 색이 짙어집니다. 짙어질수록 시장이 스스로도 잘 말하지 못했던, 그러나 건드리면 "맞아, 그거야"가 되는 지점입니다.</p>
+
+  <div class="depth">
+    <div class="depth-row d1">
+      <span class="tag">표면 욕구 — 물어보면 바로 나오는 답</span>
+      <p class="quote">"다이어트 중에도 맛있고 달콤한 걸 죄책감 없이 먹고 싶어요."</p>
+    </div>
+    <div class="depth-row d2">
+      <span class="tag">내면 욕구 — 한 번 더 물어야 나오는 답</span>
+      <p class="quote">"억지로 참는 식단이 아니라, 특별한 각오 없이도 매일 자연스럽게 이어갈 수 있는 방법이 필요해요."</p>
+    </div>
+    <div class="depth-row d3">
+      <span class="tag">잠재 욕구 — 듣는 순간 "맞아, 그거야"가 되는 지점</span>
+      <p class="quote">"저는 남들과 똑같이 프로틴바나 샐러드를 먹는 사람이 아니라, 저만의 방식으로 스스로를 잘 챙기는 사람이라는 걸 은근히 보여주고 싶어요."</p>
+    </div>
+  </div>
+
+  <div class="card gold">
+    <span class="tag" style="color:var(--gold);">해석 — 헬시플렉스(Healthy Flex)</span>
+    <p>4주차 강의가 짚었던 "인간은 결국 소비와 시간을 과시하는 존재"(베블런의 과시적 소비)라는 원리가 그대로 적용됩니다. 이 시장에게 건강한 소비는 절제가 아니라 <b>취향과 자기관리 능력의 전시</b>입니다. 그래서 흔한 프로틴바·샐러드로는 자랑거리가 되지 않습니다. "콩"이라는, 아무도 힙하게 다루지 않던 소재가 오히려 대체 불가능한 자랑거리가 될 여지입니다.</p>
+  </div>
+
+  <div class="divider"><span class="beans"><i></i><i></i></span><div class="rule"></div></div>
+
+  <div class="eyebrow">03 — 희소한 연결</div>
+  <h2>왜 하필 "콩"인가</h2>
+  <p class="lead">콩은 지금 "촌스럽고 올드한 건강식"이라는 인식에 갇혀 있습니다. 이 인식을 뒤집는 것 자체가 희소성이 됩니다.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">기존 인식 (극복 대상)</span>
+      <p>정식품 베지밀, 삼육두유로 대표되는 "몸에는 좋지만 맛은 포기해야 하는", 부모 세대의 건강식이라는 이미지.</p>
+    </div>
+    <div class="card accent">
+      <span class="tag">두유노의 리프레이밍</span>
+      <p>콩의 이소플라본은 여성 호르몬과 유사하게 작용해 <b>피부·체형 관리에 특화된 여성 전용 슈퍼푸드</b>라는 과학적 사실을 전면에 세우고, 메뉴는 라떼·크림·크럼블 등 디저트·카페 포맷으로 완전히 재해석합니다.</p>
+    </div>
+  </div>
+
+  <h3>희소성을 실체로 만드는 장치 셋</h3>
+  <div class="grid3">
+    <div class="card gold">
+      <span class="tag" style="color:var(--gold);">오두완 리추얼</span>
+      <p>"오운완(오늘 운동 완료)"의 언어를 빌려 <b>"오두완(오늘 두유 완료)"</b>을 브랜드 인사말이자 해시태그로 고정. 매일 인증하고 싶은 습관형 콘텐츠 템플릿이 됩니다.</p>
+    </div>
+    <div class="card gold">
+      <span class="tag" style="color:var(--gold);">이소플라본 샷</span>
+      <p>커피의 "샷 추가"처럼, 모든 음료·디저트에 <b>"이소플라본 샷 추가"</b> 커스텀 옵션을 넣어 재미와 실질 가치(단백질·이소플라본 함량)를 동시에 증명.</p>
+    </div>
+    <div class="card gold">
+      <span class="tag" style="color:var(--gold);">콩 영수증</span>
+      <p>영수증에 그날 마신 음료의 <b>단백질·이소플라본 mg</b>를 실험실 데이터처럼 인쇄. 찍어서 자랑할 근거(오브제)가 됩니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"><span class="beans"><i></i><i></i></span><div class="rule"></div></div>
+
+  <div class="eyebrow">04 — 최종 한 줄</div>
+  <h2>누구에게, 어떤 욕구를, 무엇으로</h2>
+
+  <div class="formula">
+    <span class="lab">FORMULA</span>
+    다이어트 중에도 자기관리를 자랑하고 싶은 20대 여성에게, "참는 게 아니라 관리한다"는 걸 증명하고 싶은 잠재 욕구를, 콩으로 만든 위트 있고 과학적인 헬시플렉스 음료·디저트 — 두유노로 해결한다.
+  </div>
+
+  <div class="sheet">
+    <h4>✍ 조별 과제 워크시트 — 채운 결과</h4>
+    <div class="field"><label>우리가 새로 만들 사업의 시장</label>
+      <div class="filled">다이어트·자기관리를 병행하며, 관리하는 모습을 SNS로 기록·공유하고 싶어 하는 20대 여성 (서울·수도권)</div></div>
+    <div class="field"><label>이 시장이 표면적으로 원하는 것</label>
+      <div class="filled">다이어트 중에도 맛있고 달콤한 걸 죄책감 없이 먹고 싶다</div></div>
+    <div class="field"><label>계속 질문하면 나올 내면/잠재 욕구</label>
+      <div class="filled">(내면) 억지로 참지 않고 매일 지속 가능하게 관리하고 싶다 → (잠재) 나는 남들과 다른 방식으로, 스스로를 잘 챙기는 사람이라는 걸 은근히 자랑하고 싶다 (헬시플렉스)</div></div>
+    <div class="field"><label>그 욕구를 희소하게 해결하는 방식</label>
+      <div class="filled">"촌스러운 건강식" 콩을 여성 호르몬 친화적 슈퍼푸드로 재해석하고, 오두완 리추얼·이소플라본 샷·콩 영수증 같은 위트 있는 오브제로 매일 자랑할 콘텐츠를 만든다</div></div>
+    <div class="field"><label>최종 한 줄</label>
+      <div class="filled">다이어트 중에도 자기관리를 자랑하고 싶은 20대 여성에게, "참는 게 아니라 관리한다"는 증명 욕구를, 콩으로 만든 헬시플렉스 브랜드 두유노로 해결한다.</div></div>
+  </div>
+
+  <div class="divider"><span class="beans"><i></i><i></i></span><div class="rule"></div></div>
+
+  <div class="eyebrow">05 — 브랜드 아이덴티티</div>
+  <h2>두유노 브랜드 스펙</h2>
+
+  <dl class="spec">
+    <dt>브랜드명</dt><dd><b>두유노 (DUYOUNO)</b> — "두유(soy milk)"와 "Do you know"의 이중 언어유희. 발음하는 순간 웃음이 나고, 설명 없이도 기억되는 이름입니다.</dd>
+    <dt>슬로건</dt><dd>"오늘도 두유, 오두완." — 매일 반복해도 질리지 않는 짧은 인사말형 슬로건.</dd>
+    <dt>시그니처 음료</dt><dd>볶은콩 두유라떼, 흑임자 콩라떼, 병아리콩 크림 콜드브루 — 전 메뉴에 "이소플라본 샷" 커스텀 가능.</dd>
+    <dt>시그니처 디저트</dt><dd>두부 바스크 치즈케이크, 콩가루 인절미 크루아상, 두유 티라미수 컵 — 손에 들고 사진 찍기 좋은 컵·컵케이크 포맷 고정.</dd>
+    <dt>오브제</dt><dd>콩 모양 스탬프가 찍힌 투명 컵, "오늘의 이소플라본 mg"이 인쇄된 영수증, 30잔 채우면 굿즈로 교환하는 "오두완 스탬프 카드".</dd>
+    <dt>컬러 팔레트</dt><dd><span class="pill">에다마메 그린</span><span class="pill">볶은콩 골드</span><span class="pill">서리태 딥그린</span> — 기존 두유 브랜드의 올드한 아이보리 톤에서 벗어나, 채도 있는 콩깍지 그린을 메인으로 사용합니다.</dd>
+  </dl>
+
+  <div class="divider"><span class="beans"><i></i><i></i></span><div class="rule"></div></div>
+
+  <div class="eyebrow">06 — 레퍼런스 벤치마킹</div>
+  <h2>국내·해외 사례에서 가져올 것</h2>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>브랜드</th><th>배울 점</th><th>두유노에 적용</th></tr></thead>
+      <tbody>
+        <tr><td><b>정식품 베지밀 · 삼육두유</b><br><span class="pill">국내</span></td><td>콩 음료 시장의 오래된 기준점이지만 "올드함"의 대명사</td><td>정확히 그 반대 이미지(힙함·재치·SNS 친화)로 포지셔닝해 세대 교체 신호를 만든다</td></tr>
+        <tr><td><b>누데이크 NUDAKE</b><br><span class="pill">국내</span></td><td>디저트를 공간·비주얼로 "힙하게" 만드는 연출력</td><td>건강 정보는 약하지만 비주얼 전략은 그대로 차용 — "예뻐서 산다"가 먼저 되게 한다</td></tr>
+        <tr><td><b>노티드 Knotted</b><br><span class="pill">국내</span></td><td>캐릭터·스탬프·굿즈로 팬덤을 만드는 오브제 설계</td><td>오두완 스탬프 카드, 콩 캐릭터 굿즈로 재구매 리추얼을 만든다</td></tr>
+        <tr><td><b>메가커피 · 컴포즈커피</b><br><span class="pill">국내</span></td><td>메뉴 표준화·소형 매장·낮은 임대료로 단기간 대규모 확장</td><td>두유 제조·디저트 공정을 본사 중앙화하고 매장은 조립·서빙만 하도록 단순화한다</td></tr>
+        <tr><td><b>Oatly</b><br><span class="pill">스웨덴</span></td><td>식물성 음료를 재치 있는 카피와 과감한 패키지로 "쿨한 라이프스타일"로 만든 성공 사례</td><td>진지한 건강 정보 대신 유머러스한 톤으로 소통하는 방식을 차용</td></tr>
+        <tr><td><b>또우화(豆花) 디저트 문화</b><br><span class="pill">대만·홍콩</span></td><td>콩 기반 디저트가 이미 일상 디저트 카테고리로 대중화된 시장이 존재</td><td>"콩 디저트는 낯설다"는 반론에 대한 근거 — 아시아권 소비자 수용성은 이미 검증됨</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"><span class="beans"><i></i><i></i></span><div class="rule"></div></div>
+
+  <div class="eyebrow">07 — 프랜차이즈 확장 로직</div>
+  <h2>300개 이상 매장을 버티는 구조</h2>
+  <p class="lead">희소한 소문거리와 별개로, 가맹 사업은 결국 "누가 운영해도 같은 맛과 같은 이야기가 나오는가"의 싸움입니다.</p>
+
+  <div class="grid2">
+    <div class="card accent">
+      <span class="tag">원가·조달 안정성</span>
+      <p>두유·두부는 이미 전국 단위 대량 유통망이 갖춰진 원재료입니다. 특수 수입 재료 없이도 본사가 원두처럼 <b>두유 베이스를 중앙 제조·배송</b>해 매장 편차를 없앨 수 있습니다.</p>
+    </div>
+    <div class="card accent">
+      <span class="tag">오퍼레이션 단순화</span>
+      <p>메뉴는 "두유 베이스 + 토핑 조합"으로 설계해 신규 알바생도 1주 내 숙련 가능하도록 만듭니다. 커스텀(이소플라본 샷)은 옵션 버튼 하나로 처리되는 정도의 복잡도로 제한합니다.</p>
+    </div>
+    <div class="card accent">
+      <span class="tag">입지 유연성</span>
+      <p>대형 주방 설비가 필요 없는 카페형 포맷이라 6~10평 소형 매장도 가능 — 대학가·오피스 상권 등 임대료 부담이 큰 자리에도 저비용으로 진입할 수 있습니다.</p>
+    </div>
+    <div class="card accent">
+      <span class="tag">콘텐츠 자산화</span>
+      <p>"오두완" 해시태그는 본사가 만든 콘텐츠가 아니라 <b>가맹점 300곳이 매일 만들어내는 콘텐츠</b>가 됩니다. 매장이 늘수록 소문 저장소가 저절로 커지는 구조입니다.</p>
+    </div>
+  </div>
+
+  <div class="divider"><span class="beans"><i></i><i></i></span><div class="rule"></div></div>
+
+  <div class="eyebrow">08 — 자가검증</div>
+  <h2>소문 완성 3원칙으로 최종 점검</h2>
+  <p class="lead">4주차에서 정리된 원칙에 두유노를 그대로 대입해 봅니다.</p>
+
+  <div class="check"><span class="dot"></span><p><b>실질적 가치가 있는가</b> — 콩의 이소플라본·식물성 단백질 함량은 과학적으로 실재하는 근거이며, 영수증에 실제 수치로 증명합니다.</p></div>
+  <div class="check"><span class="dot"></span><p><b>자랑할 만한가</b> — "오두완" 인증은 프로틴바 인증보다 위트 있고, 남들이 안 하는 방식이라 공유 욕구를 자극합니다.</p></div>
+  <div class="check"><span class="dot"></span><p><b>문장이 아니라 인식으로 남는가</b> — "두유노"라는 이름 자체가 문장을 외우게 하지 않아도, 한 번 들으면 "콩으로 만든 재치있는 브랜드"라는 인식이 바로 남습니다.</p></div>
+
+  <footer>
+    작성 기준: 소문설계 1주차(시장·욕구·희소성) · 4주차(소문 완성 3원칙) 워크시트 프레임워크 · 2026-07-05
+  </footer>
+
+</div>
+</body>
+</html>
